@@ -1,9 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <conio.h>
 #include <time.h>
 #include <math.h>
-#include "RedeNeural.h"
 
 #define PadroesValidacao 4
 #define PadroesTreinamento 16 // 16
@@ -362,7 +360,7 @@ int treinoInicialRede()
 		IntervaloTreinamentosPrintTela = IntervaloTreinamentosPrintTela - 1;
 		if (IntervaloTreinamentosPrintTela == 0)
 		{
-			printf("CiclosDeTreinamento: %d  Error: %f \n\n", CiclosDeTreinamento, Error);
+			printf("CiclosDeTreinamento: %ld  Error: %f \n\n", CiclosDeTreinamento, Error);
 			PrintarValores();
 
 			if (CiclosDeTreinamento == 1)
@@ -376,7 +374,7 @@ int treinoInicialRede()
 			return CiclosDeTreinamento;
 	}
 
-	printf("CiclosDeTreinamento: %d  Error: %f \n\n", CiclosDeTreinamento, Error);
+	printf("CiclosDeTreinamento: %ld  Error: %f \n\n", CiclosDeTreinamento, Error);
 	PrintarValores();
 	printf("Treinamento concluido! \n\n");
 	IntervaloTreinamentosPrintTela = 1;
@@ -419,7 +417,7 @@ void PrintarValores()
 
 		printf("  Saida: ");
 		for (i = 0; i < NodosSaida; i++)
-			printf(" %f \n", Saida[i], 5);
+			printf(" %f \n", Saida[i]);
 	}
 }
 
